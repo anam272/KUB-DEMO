@@ -1,0 +1,19 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: kub-demo-deployment
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: kub-demo
+  template:
+    metadata:
+      labels:
+        app: kub-demo
+    spec:
+      containers:
+      - name: kub-demo
+        image: anam272/kub-demo:latest
+        ports:
+        - containerPort: 8080
